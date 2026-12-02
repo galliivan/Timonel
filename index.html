@@ -962,8 +962,8 @@ function tidePattern(mode='semi',time=null){
  let f=t=>mode==='diurnal'?Math.cos(2*Math.PI*t/24.84):mode==='mixed'?.72*Math.cos(2*Math.PI*t/12.42)+.28*Math.cos(2*Math.PI*t/24.84):Math.cos(2*Math.PI*t/12.42);
  let xy=t=>[32+276*t/24.84,120-59*f(t)],points=Array.from({length:121},(_,i)=>xy(i*24.84/120).map(v=>v.toFixed(1)).join(',')).join(' '),s=el('M32 42V194H308',navWhite,1)+'<polyline points="'+points+'" fill="none" stroke="#75c9ed" stroke-width="3"/>'+et(32,209,'0 h')+et(308,209,'24 h 50 m',navWhite,'end');
  if(mode==='high'||mode==='low'){let t=mode==='high'?12.42:6.21,q=xy(t);s+=navDot(...q)+et(q[0]+(mode==='high'?0:38),q[1]+(mode==='high'?-12:13),mode==='high'?'Pleamar':'Bajamar',navGold)}
- if(mode==='flow')s+=physArrow([85,112],[140,57],navGreen,2)+et(120,48,'Creciente',navGreen)+physArrow([175,57],[226,111],navGold,2)+et(231,72,'Bajante',navGold);
- if(mode==='range')s+=el('M27 61H309M27 179H309','#64838c',1)+physArrow([285,61],[285,179],navGold,2)+et(250,121,'Rango',navGold);
+ if(mode==='flow'){let rise=[xy(7.2),xy(10.7)],fall=[xy(13.4),xy(16.9)];s+=physArrow(rise[0],rise[1],navGreen,2)+et(121,85,'Creciente',navGreen)+physArrow(fall[0],fall[1],navGold,2)+et(233,84,'Bajante',navGold);}
+ if(mode==='range')s+=el('M27 61H309M27 179H309','#64838c',1)+el('M285 61V179M280 66L285 61L290 66M280 174L285 179L290 174',navGold,2)+et(250,121,'Rango',navGold);
  if(mode==='mean')s+=el('M32 120H308',navGold,2)+et(180,113,'Nivel medio idealizado',navGold);
  if(time!==null){let q=xy(time);s+=el('M'+q[0]+' 194V'+q[1],navGold,1)+navDot(...q)}
  return eduSVG({semi:'Marea semidiurna idealizada',diurnal:'Marea diurna idealizada',mixed:'Marea mixta idealizada',high:'Pleamar · máximo local',low:'Bajamar · mínimo local',flow:'Creciente y bajante',range:'Rango y duración',mean:'Nivel medio · modelo',interp:'Altura a una hora · modelo'}[mode],s+et(170,232,'Curva ficticia · no es una predicción'));
