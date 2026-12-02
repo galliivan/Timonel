@@ -1,7 +1,7 @@
-const CACHE='timonel-v049-pwa-1';
+const CACHE='timonel-v050-pwa-1';
 const ROOT=new URL('./',self.location.href).href;
 const ASSETS=['','index.html','original-pdf.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'].map(p=>new URL(p,ROOT).href);
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(async c=>{await c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})));try{await c.add(new Request(new URL('original-figures.js',ROOT),{cache:'reload'}))}catch{ /* Optional figure bundle must not prevent offline installation. */ }}).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('timonel-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET'||!e.request.url.startsWith(ROOT))return;
