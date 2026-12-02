@@ -2794,6 +2794,7 @@ window.addEventListener('popstate',e=>{
 });
 document.addEventListener('click',e=>{
  const b=e.target.closest?.('button');if(!b||!app.contains(b))return;
+ if(['simBack','simRotateBack'].includes(b.id))return;
  if(['conceptPrev','conceptNext'].includes(b.id)){if(!b.disabled)uxReplace=true;return}
  if(!uxRoute?.parent)return;
  const isBack=b.id==='back'||['practiceBack','visualBack','customBack','originalBack','calcBack','coordBack','calcReturn'].includes(b.id)||/^\s*[←‹]/u.test(b.textContent)&&/back/i.test(b.id);
