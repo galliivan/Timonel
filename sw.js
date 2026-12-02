@@ -1,4 +1,4 @@
-const CACHE='timonel-v036-pwa-1';
+const CACHE='timonel-v037-pwa-1';
 const ROOT=new URL('./',self.location.href).href;
 const ASSETS=['','index.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'].map(p=>new URL(p,ROOT).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
