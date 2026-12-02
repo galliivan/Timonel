@@ -212,7 +212,7 @@ const app=document.querySelector('#app');const nav=document.querySelector('#nav'
  return '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">'+(paths[name]||'')+'</svg>'
 }
 function drawNav(){nav.innerHTML=pages.map(([id,t,ic])=>'<button data-nav="'+id+'" class="'+(page===id||page==='favorites'&&id==='library'?'active':'')+'" '+(page===id||page==='favorites'&&id==='library'?'aria-current="page"':'')+'><span class="nav-icon">'+uiIcon(ic)+'</span><span>'+t+'</span></button>').join('');nav.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>go(b.dataset.nav));document.querySelector('#settingsToggle').innerHTML=uiIcon('gear');let theme=document.querySelector('#theme');theme.textContent=document.documentElement.classList.contains('light')?'Modo oscuro':'Modo claro';theme.onclick=()=>{document.documentElement.classList.toggle('light');try{localStorage.setItem('timonel-theme',document.documentElement.classList.contains('light')?'light':'dark')}catch{}document.querySelector('#settings').open=false;drawNav()};}
-function go(p){if(session&&!session.finished&&!confirm('¿Salir del examen en curso? Se perderán las respuestas de este intento.'))return;session=null;page=p;drawNav();({home,library,labs,practice,exams,favorites,learning}[p]||home)();window.scrollTo(0,0)}function tile(title,desc,ic,action){return `<button class="tile" data-action="${action}"><span class="symbol" aria-hidden="true">${ic}</span><strong>${esc(title)}</strong><small>${esc(desc)}</small></button>`}function wire(fn){app.querySelectorAll('[data-action]').forEach(e=>e.onclick=()=>fn(e.dataset.action))}function home(){app.innerHTML=`<div class="hero"><div class="eyebrow">Explorá a tu ritmo</div><h1>Aprendé a navegar.</h1><p class="muted">Teoría, recursos visuales y práctica en una misma academia. Sin metas ni recorridos obligatorios.</p><input class="search" id="homeSearch" placeholder="Buscar un concepto, por ejemplo: virada" aria-label="Buscar concepto"></div><div class="grid">${tile('Biblioteca','505 conceptos · 20 módulos','▤','library')}${tile('Laboratorios','16 laboratorios y simulador de vela','◈','labs')}${tile('Práctica','Ejercicios libres con devolución inmediata','◎','practice')}${tile('Exámenes','7 categorías · 10 preguntas al azar','☷','exams')}${tile('Aprendizaje','Progreso, repaso y evaluaciones','✓','learning')}${tile('Favoritos','Guardá lo que quieras consultar','☆','favorites')}</div><div class="banner">504 fichas con teoría; práctica de coordenadas disponible, carta H-118 real pendiente. Revisión especializada pendiente.</div>`;wire(go);document.querySelector('#homeSearch').oninput=e=>{let v=e.target.value;page='library';drawNav();library(v);let t=document.querySelector('#search');t.focus();t.setSelectionRange(v.length,v.length)}}function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}const stateIcons={new:'○',seen:'◉',understood:'✓',review:'↻'},stateNames={new:'Sin visitar',seen:'Visitado',understood:'Entendido',review:'Repasar'};function stateOf(id){return Object.hasOwn(stateIcons,study[id])?study[id]:'new'}function item(c){let st=stateOf(c.id);return `<button class="item state-${st}" data-action="${c.id}"><span class="id">${c.id}</span><span>${esc(c.title)}</span><span class="state-icon" role="img" aria-label="${stateNames[st]}" title="${stateNames[st]}">${stateIcons[st]}</span></button>`}function pdfParagraphs(raw){
+function go(p){if(session&&!session.finished&&!confirm('¿Salir del examen en curso? Se perderán las respuestas de este intento.'))return;session=null;page=p;drawNav();({home,library,labs,practice,exams,favorites,learning}[p]||home)();window.scrollTo(0,0)}function tile(title,desc,ic,action){return `<button class="tile" data-action="${action}"><span class="symbol" aria-hidden="true">${ic}</span><strong>${esc(title)}</strong><small>${esc(desc)}</small></button>`}function wire(fn){app.querySelectorAll('[data-action]').forEach(e=>e.onclick=()=>fn(e.dataset.action))}function home(){app.innerHTML=`<div class="hero"><div class="eyebrow">Explorá a tu ritmo</div><h1>Aprendé a navegar.</h1><p class="muted">Teoría, recursos visuales y práctica en una misma academia. Sin metas ni recorridos obligatorios.</p><input class="search" id="homeSearch" placeholder="Buscar un concepto, por ejemplo: virada" aria-label="Buscar concepto"></div><div class="grid">${tile('Biblioteca','505 conceptos · 20 módulos','▤','library')}${tile('Laboratorios','16 laboratorios y simulador de vela','◈','labs')}${tile('Práctica','Ejercicios libres con devolución inmediata','◎','practice')}${tile('Exámenes','7 categorías · 10 preguntas al azar','☷','exams')}${tile('Progreso','Progreso, repaso y evaluaciones','✓','learning')}${tile('Favoritos','Guardá lo que quieras consultar','☆','favorites')}</div><div class="banner">504 fichas con teoría; práctica de coordenadas disponible, carta H-118 real pendiente. Revisión especializada pendiente.</div>`;wire(go);document.querySelector('#homeSearch').oninput=e=>{let v=e.target.value;page='library';drawNav();library(v);let t=document.querySelector('#search');t.focus();t.setSelectionRange(v.length,v.length)}}function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}const stateIcons={new:'○',seen:'◉',understood:'✓',review:'↻'},stateNames={new:'Sin visitar',seen:'Visitado',understood:'Entendido',review:'Repasar'};function stateOf(id){return Object.hasOwn(stateIcons,study[id])?study[id]:'new'}function item(c){let st=stateOf(c.id);return `<button class="item state-${st}" data-action="${c.id}"><span class="id">${c.id}</span><span>${esc(c.title)}</span><span class="state-icon" role="img" aria-label="${stateNames[st]}" title="${stateNames[st]}">${stateIcons[st]}</span></button>`}function pdfParagraphs(raw){
  const paragraphs=[];let lines=[];
  const flush=()=>{if(lines.length){paragraphs.push(lines.join(' '));lines=[];}};
  for(const line of String(raw??'').replace(/\r\n?/g,'\n').split('\n')){
@@ -2024,7 +2024,7 @@ function uxRestoreUI(route){
 }
 function uxWrap(name){return function(...args){
  if(uxDepth)return UX_ORIGINAL[name](...args);
- const previous=uxRoute;uxSave();const old=uxRoute;
+ uxSave();const old=uxRoute;
  const before=app.firstElementChild;
  uxDepth++;
  try{UX_ORIGINAL[name](...args)}finally{uxDepth--}
@@ -2121,7 +2121,7 @@ function uxRenderRoute(route){
  uxRoute=target;
  try{history.replaceState({timonel:target},'',uxURL(target.name,target.args))}catch{}
  const heading=app.querySelector('h1');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
- const restore=()=>{if(uxRoute===target)window.scrollTo(0,target.scroll||0)};
+ const restore=()=>{if(uxRoute?.name===target.name&&uxRoute.index===target.index&&JSON.stringify(uxRoute.args)===JSON.stringify(target.args))window.scrollTo(0,target.scroll||0)};
  restore();requestAnimationFrame(restore);
 }
 function uxBack(){
@@ -2152,6 +2152,11 @@ document.addEventListener('toggle',e=>{if(e.target.matches?.('.original-definiti
 window.addEventListener('scroll',()=>{if(uxScrollFrame)return;uxScrollFrame=requestAnimationFrame(()=>{uxScrollFrame=0;uxSave()})},{passive:true});
 window.addEventListener('pagehide',uxSave);
 (function uxBoot(){
- const route=uxReadURL();uxRenderRoute({...route,index:0,parent:false,ui:{},scroll:0});
+ try{history.scrollRestoration='manual'}catch{}
+ drawNav();
+ const saved=history.state?.timonel;
+ const route=uxReadURL();
+ const valid=saved&&Object.hasOwn(UX_ORIGINAL,saved.name)&&Array.isArray(saved.args)&&uxURL(saved.name,saved.args)===location.hash;
+ uxRenderRoute(valid?saved:{...route,index:0,parent:false,ui:{},scroll:0});
 })();
 </script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error));}</script></body></html>
