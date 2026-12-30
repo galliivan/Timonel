@@ -1,4 +1,4 @@
-const CACHE='timonel-v062-pwa-1';
+const CACHE='timonel-v062-pwa-2';
 const ROOT=new URL('./',self.location.href).href;
 const ASSETS=['','index.html','original-pdf.js','original-figures.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'].map(p=>new URL(p,ROOT).href);
 const SHELL=new URL('index.html',ROOT).href;
